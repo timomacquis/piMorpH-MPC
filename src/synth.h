@@ -34,7 +34,7 @@ struct Patch{
 struct Voice{int note=-1;bool gate=false,retrigger=false;double phase=0,seconds=0,velocity=1,pan=.5,hz=440,targetHz=440,x=.5,y=.5,dx=0,dy=0,gain=0,last=0,tail=0;int fade=0;Env amp,filter;ms20::Ms20Hpf hpf;ms20::Ms20Lpf lpf;};
 class Synth{
  public:
- Patch patch;std::array<Voice,8> voices;std::array<Lfo,2> lfo;const pf::Wavetable* table=nullptr;
+ Patch patch;Patch live;bool lagged=false;std::array<Voice,8> voices;std::array<Lfo,2> lfo;const pf::Wavetable* table=nullptr;
  uint64_t samples=0;unsigned steals=0,nonFiniteResets=0;Point lastPosition{};double latestLfo[2]={};
  Synth(){lfo[1].seed^=0x6f317u;}
  std::array<bool,128> held{};std::array<unsigned,128> order{};std::array<double,128> velocities{};unsigned sequence=0;bool pedal=false;
@@ -57,7 +57,15 @@ class Synth{
   if(!pedal)for(auto&v:voices)if(v.note==note)v.gate=false;
  }
  void sustain(bool value){pedal=value;if(!value)for(auto&v:voices)if(v.note>=0&&!held[v.note])v.gate=false;}
+ // 0.3.0 : fondu des réglages de position (X, Y, DEPTH, OFFSET, points, orbite), des filtres (fréquence en log, résonance, DRIVE), de LEVEL et PAN pendant le jeu, pour ne plus craquer quand on tourne un potard.
+ // live suit patch avec une constante de temps de 30 ms, mise à jour tous les 32 échantillons ; sans voix active, live = patch tout de suite.
+ void follow(bool active){if(!active||!lagged){live=patch;lagged=true;return;}const double k=1-std::exp(-32/(SR*.03));Patch t=patch;
+  auto glide=[&](double&a,double b){a+=(b-a)*k;};glide(live.x,t.x);glide(live.y,t.y);glide(live.pathDepth,t.pathDepth);glide(live.orbitWidth,t.orbitWidth);glide(live.orbitHeight,t.orbitHeight);
+  double hp=std::log(live.hp),lp=std::log(live.lp),hq=live.hpPeak,lq=live.lpPeak,dr=live.drive,lv=live.level,pn=live.pan;glide(hp,std::log(t.hp));glide(lp,std::log(t.lp));glide(hq,t.hpPeak);glide(lq,t.lpPeak);glide(dr,t.drive);glide(lv,t.level);glide(pn,t.pan);
+  double off=live.pathOffset;glide(off,t.pathOffset);std::array<Point,12> pts=live.points;for(int i=0;i<12;i++){glide(pts[i].x,t.points[i].x);glide(pts[i].y,t.points[i].y);}
+  double x=live.x,y=live.y,d=live.pathDepth,w=live.orbitWidth,h=live.orbitHeight;live=t;live.x=x;live.y=y;live.pathDepth=d;live.orbitWidth=w;live.orbitHeight=h;live.pathOffset=off;live.points=pts;live.hp=std::exp(hp);live.lp=std::exp(lp);live.hpPeak=hq;live.lpPeak=lq;live.drive=dr;live.level=lv;live.pan=pn;}
  Point position(double seconds,double pathScale=1,double orbitScale=1,double widthMod=0,double heightMod=0)const{
+  const Patch& patch=lagged?live:this->patch;
   double x=patch.x,y=patch.y;
   if(patch.mode!=0&&patch.pointCount>1){double t=seconds*patch.bpm/(240*std::max(.03125,patch.pathBars))*pathScale+patch.pathOffset;
    if(patch.mode==1)t=std::min(t,1.);else if(patch.mode==2)t-=std::floor(t);else{t=std::fmod(t,2.);if(t>1)t=2-t;}
@@ -80,6 +88,7 @@ class Synth{
  }
  void render(float* out,int frames){const double glide=patch.glide>0?1-std::exp(-1/(patch.glide*SR)):1;for(int k=0;k<frames;k++,samples++){
    if(samples%32==0)for(int j=0;j<2;j++){lfo[j].phase=std::max(0.,lfo[j].phase);latestLfo[j]=patch.lfoOn[j]?bound(lfo[j].sample(patch.lfoHz[j]*32/SR)*patch.lfoDepth[j]+patch.lfoOffset[j],-1,1):0;}
+   if(samples%32==0){bool active=false;for(const auto&v:voices)if(v.note>=0)active=true;follow(active);}
    double left=0,right=0;
    for(auto&v:voices){if(v.note<0)continue;bool update=samples%32==0||v.retrigger;
     double amp=v.amp.tick(v.gate,v.retrigger,patch.attack,patch.decay,patch.sustain,patch.release,1/SR);
@@ -91,16 +100,16 @@ class Synth{
      pos.x=bound(pos.x+mod[1],0,1);pos.y=bound(pos.y+mod[2],0,1);
      v.dx=(pos.x-v.x)/32;v.dy=(pos.y-v.y)/32;lastPosition=pos;
      double key=(v.note-60)/12.*patch.keytrack;
-     v.hpf.set((float)bound(patch.hp*std::exp2(key+env*patch.hpEnv+mod[8]*4),10,15000),(float)bound(patch.hpPeak+mod[10],0,1),patch.filterModel);
-     v.lpf.set((float)bound(patch.lp*std::exp2(key+env*patch.lpEnv+mod[9]*4),10,15000),(float)bound(patch.lpPeak+mod[11],0,1),patch.filterModel);
+     v.hpf.set((float)bound(live.hp*std::exp2(key+env*patch.hpEnv+mod[8]*4),10,15000),(float)bound(live.hpPeak+mod[10],0,1),patch.filterModel);
+     v.lpf.set((float)bound(live.lp*std::exp2(key+env*patch.lpEnv+mod[9]*4),10,15000),(float)bound(live.lpPeak+mod[11],0,1),patch.filterModel);
      v.targetHz=440*std::exp2(bound((v.note-69+patch.transpose+patch.bend+mod[7]*12)/12.,-10,5));
-     v.gain=bound(1+mod[12],0,2);v.pan=bound(.5+patch.pan*.5+mod[13]*.5,0,1);
+     v.gain=bound(1+mod[12],0,2);v.pan=bound(.5+live.pan*.5+mod[13]*.5,0,1);
     }
     v.x+=v.dx;v.y+=v.dy;
     v.hz+=(v.targetHz-v.hz)*glide;v.hz=bound(v.hz,5,18000);
     double s=oscillator(v);
-    if(patch.filterOn)s=v.lpf.tick(v.hpf.tick((float)(s*2.5*patch.drive)))/2.5;
-    s*=amp*v.velocity*.18*v.gain*patch.level;
+    if(patch.filterOn)s=v.lpf.tick(v.hpf.tick((float)(s*2.5*live.drive)))/2.5;
+    s*=amp*v.velocity*.18*v.gain*live.level;
     if(v.fade>0){double f=v.fade/32.;s=s*(1-f)+v.tail*f;v.fade--;}
     if(!std::isfinite(s)){nonFiniteResets++;v=Voice{};continue;}v.last=s;
     left+=s*std::sqrt(1-v.pan);right+=s*std::sqrt(v.pan);v.seconds+=1/SR;

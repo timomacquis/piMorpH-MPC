@@ -25,3 +25,7 @@ Respect valid cycle metadata before inferring a 256-frame export. RandomFFT2 hea
 
 ## 2026-11-12 — 0.1.2 Custom Wavetable release
 Candidate.2 confirmed on Force Gen1. Promote without changing runtime bytes. FR/EN manuals and README describe encodings, mono/stereo adaptation, cycle metadata, validation/loading colours and persistent external paths. Public package and sources updated; no restart required for this documentation promotion.
+
+
+## 2026-12-09 — 0.3.0 « façade »
+Clean rebuild with the same audio engine. Six pages (SPACE, MOTION, FILTER / ENV, LFO, MOD, ARP / PLAY), FX removed, LATCH without arpeggiator, 30 ms smoothing of timbre controls. Black screen on the Force traced to decimal envelope line widths in TUI.json (integers only). Crackles and CPU peaks traced to page load (up to 2,000 components) and notifications: pages kept under ~700 components, 9 px stroke columns, 3D view of 10 × 48, comet of 3 points, live views at ~14 Hz, played wave redrawn 150 ms after X / Y stop. Validated on the Force by Greg; four factory presets retouched on the device folded into the bank.

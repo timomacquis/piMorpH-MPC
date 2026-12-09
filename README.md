@@ -1,6 +1,6 @@
 # πMorpH
 
-A polyphonic XY wavetable synthesizer for Akai Force Gen1.
+A polyphonic XY wavetable synthesizer for Akai Force and MPC.
 
 Pick a sound. Play a note. Let its timbre travel.
 
@@ -12,22 +12,22 @@ Each voice moves through a wavetable space using a path and an elliptical orbit.
 
 - Up to eight voices, POLY / MONO / LEGATO and glide.
 - Editable paths with 2–12 points; fixed, one-shot, loop and ping-pong playback.
-- Tempo-synced path/orbit timing and dual LFOs with eleven shapes, with a live dot on each LFO curve.
-- **Arpeggiator**: 20 modes, tempo-locked rate, latch, octaves, gate, chance.
-- **FX**: tape delay (*Dub Station*) into reverb (*Tidal Verb*, 10 types), saved with presets and projects.
-- Native touch controls, contextual Q-Links and compact selection panels.
-- Light graphical previews: live XY cross and coloured path points, a smooth filter curve.
+- Tempo-synced path/orbit timing and dual LFOs with eleven shapes.
+- **Arpeggiator**: 20 modes, tempo-locked rate, octaves, gate, chance, repeats and retrigger.
+- **LATCH**, with or without the arpeggiator, for drones.
+- **Six-page interface** with large knobs and live graphs: a 3D view of the wavetable with the waveform being played in orange, an X / Y map showing where the sound is, path timeline, touch-editable envelopes, filter response and LFO curves.
+- No clicks when turning X / Y or the filter while notes play.
 - **100 original multi-frame wavetable sounds + INIT**, in the native PRESET menu.
 - **Custom Wavetable**: import your own WAV tables from the device drives.
 - Native preset/project state, including musical parameters and the selected table or external file path.
 
 ## Download
 
-πMorpH **0.2.0** — [release v0.2.0](https://github.com/timomacquis/piMorpH-MPC/releases/tag/v0.2.0):
+πMorpH **0.3.0** — [release v0.3.0](https://github.com/timomacquis/piMorpH-MPC/releases/tag/v0.3.0):
 
 | Device generation | Download |
 | --- | --- |
-| **Gen1 / Force** (ARM32) and **Gen2** (ARM64, not tested on hardware) | [piMorpH-0.2.0-mpc-sdk.zip](https://github.com/timomacquis/piMorpH-MPC/releases/download/v0.2.0/piMorpH-0.2.0-mpc-sdk.zip) |
+| **Gen1 / Force** (ARM32) and **Gen2** (ARM64, not tested on hardware) | [piMorpH-0.3.0-mpc-sdk.zip](https://github.com/timomacquis/piMorpH-MPC/releases/download/v0.3.0/piMorpH-0.3.0-mpc-sdk.zip) |
 
 Unzip, copy the folder **`Timo - VST - πMorpH`** into **`VST2 Plugins`** at the root of a drive (User Memory: `/sdcard/VST2 Plugins`), then restart MPC. This is the installation method defined by Akai's plugin SDK: no installer script, no `Synths` folder, no MPC.settings entry. Requires MPC OS 3.10.1+ with Enhancements and External Plugin Support enabled. See [Installation and removal](docs/INSTALLATION.md).
 
@@ -51,12 +51,9 @@ Metadata-free 256-waveform exports are detected by length; other unambiguous lay
 
 **The original WAV is never modified.** Presets and projects retain its absolute path: keep the file at that location. Invalid or silent files produce a red **ERROR :** message and leave the current table active. [Details](docs/IMPORT.md).
 
-The factory bank remains **100 sounds + INIT**, with Velvet Field first. Keep the 0.1.0 package for projects that reference its former Adventure Kid table filenames.
-
-
 ## Status
 
-Force Gen1 / ARM32. 0.2.0 adds the arpeggiator, the delay/reverb page and the live LFO dot; 0.1.x projects and presets reopen with the same sound (new features start off). The build was installed and used on the device. PC tests cover the engine, arpeggiator, effects, import, saved state and native programs. This does not claim exhaustive device qualification or Gen2 compatibility.
+Force Gen1 / ARM32. 0.3.0 rebuilds the interface on six pages and removes the 0.2.0 delay/reverb page; the sound engine is unchanged (byte-identical renders of the reference factory sounds). 0.2.0 projects and presets reopen with the same synth sound, without the effects; recorded parameter automation must be redone. The build was installed and played on the device. PC tests cover the engine, arpeggiator, LATCH, displays, import, saved state, native programs and notification limits. This does not claim exhaustive device qualification or Gen2 compatibility.
 
 ## Sources and licensing
 

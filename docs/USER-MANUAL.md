@@ -1,64 +1,50 @@
-# πMorpH — User Manual
+# πMorpH — User manual
 
 [Français](MODE-EMPLOI.md)
 
 Pick a sound. Play a note. Let its timbre travel.
 
-**πMorpH is a polyphonic wavetable synthesizer.** Each voice explores an XY space, follows a path and an orbit, then passes through two filters. Envelopes and LFOs bring it to life.
+**πMorpH is a polyphonic wavetable synthesizer.** Each voice moves through an XY space, follows a path and an orbit, then goes through two filters. Envelopes and LFOs bring it to life.
 
-This guide describes the **0.2.0, Force Gen1 / ARM32** release with **100 shaped sounds + INIT**, the arpeggiator and the delay/reverb page.
+This guide covers version **0.3.0, Force Gen1 / ARM32**: the six-page "façade" interface, **100 sounds + INIT**, arpeggiator and LATCH.
 
-## 1. Your first journey
+## 1. First journey
 
 Load πMorpH on a Plugin track.
 
-Open **PRESET** at the top right and choose a sound. The bank covers basses, pads, plucks, leads, textures and keys. **INIT**, at the end of the list, offers a simple starting point.
+Open **PRESET** at the top and choose a sound. The families range from basses to pads, plucks, leads, textures and keys. **INIT**, at the end of the list, is a simple starting point.
 
-Play the pads or start a note sequence. Hold a chord to hear a pad evolve.
+Play the pads or run a sequence. To hear a pad evolve, hold a chord, or switch **LATCH** on (ARP / PLAY page) so it keeps playing by itself.
 
-Start with **X / Y** in SPACE. Then visit MOTION to set the timbre in motion.
+Start with **X / Y** on SPACE, then go to MOTION to set the timbre in motion.
 
-Selectors open compact panels. The current choice is gold; **CLOSE** dismisses the panel without changing it. The opening selector turns yellow while its panel is open, sometimes behind the panel itself.
+Choose the six pages at the bottom of the screen: **SPACE, MOTION, FILTER / ENV, LFO, MOD, ARP / PLAY**. Touch a knob and turn the data wheel, or use the Q-Links. An orange ring around a knob shows its value, which is also printed below it.
 
-Touch a control and turn the data wheel, or use the Q-Links assigned to the page.
+Menus (LFO shape, source, destination, arp mode…) open a compact panel; **CLOSE** shuts it without changing the choice.
 
-## 2. SPACE — Choose your terrain
+## 2. SPACE — Choose your ground
 
-Screenshots show the skin on Force before the bank change; displayed preset names belong to the earlier private bank.
+![SPACE on the Force](images/space-force.png)
 
-![SPACE on Force](images/space-force.png)
+**X / Y** set the origin in the wavetable. Between two positions the waveforms blend gradually. Turning X or Y while a note plays does not click: the sound glides to the new position within a few milliseconds.
 
-**X / Y** place the origin in the table. Between positions, the waveforms blend smoothly.
+**TRANSPOSE** shifts the register from −24 to +24 semitones. **LEVEL** sets the volume; **PAN**, the stereo position.
 
-Read the drawing as a map:
+The three displays:
 
-- **Grey**: the waveform at the selected XY position.
-- **Gold cross**: the XY origin.
-- **Coloured numbered dots**: the path points, around the origin according to PATH DEPTH. Each point keeps its colour on SPACE and MOTION (1 azure, 2 violet, 3 pink, 4 orange, 5 green, 6 turquoise, 7 anise, 8 blue, 9 red, 10 lilac, 11 sand, 12 mint).
-
-The cross and the dots follow your controls live. The waveform stays visible and is redrawn shortly after you stop.
-
-**TRANSPOSE** shifts the register by −24 to +24 semitones.
-
-**GLIDE** slides pitch between notes when a voice is reused. Try it in MONO or LEGATO.
-
-**VOICES** limits polyphony to 1–8 voices. **LEVEL** sets volume; **PAN** sets stereo position; **BEND RANGE** sets the pitch-bend range.
-
-The bottom button chooses the playing mode:
-
-- **POLY**: chords, up to the selected voice limit.
-- **MONO**: one voice, with envelopes retriggered.
-- **LEGATO**: one voice; overlapping notes keep the envelopes and movement running.
+- **WAVETABLE**: ten waveforms taken from the table, from the first (WAVE 1, front) to the last (LAST, back). **The orange line** is the waveform playing, at the height of the current position.
+- **PLAYED WAVE**: the playing waveform, large. It is redrawn when you let go of X or Y.
+- **SPACE X / Y**: the cross is the X / Y origin; the orange dot and its short trail show where the sound is, path and orbit included.
 
 ### Custom Wavetable — Your own material
 
-In **SPACE**, press **IMPORT**, then choose a WAV from **DISKS** or **USER**.
+The table name is shown under the drawing. Press **IMPORT**, then pick a WAV on **DISKS** or **USER**.
 
-**First tap** validates without changing the sound: **VALID in green**.
+**First tap**: validation, **VALID in green**, without changing the sound.
 
-**Tap the same file again**: **LOADING in green**, then the panel closes.
+**Second tap** on the same file: **LOADING in green**, then the panel closes.
 
-**ERROR :** appears in red on failure, leaving the current table active.
+**ERROR :** appears in red on failure; the current table stays loaded.
 
 | WAV encoding | Channels | Samples per waveform | Waveforms |
 |---|---|---|---|
@@ -66,178 +52,111 @@ In **SPACE**, press **IMPORT**, then choose a WAV from **DISKS** or **USER**.
 | PCM 32-bit | Mono or stereo | 512 / 1024 / 2048 | 1–256 with consistent cycle metadata |
 | Float 32-bit | Mono or stereo | 512 / 1024 / 2048 | 1–256 with consistent cycle metadata |
 
-Valid cycle metadata takes precedence: a 64 × 2048 table stays a 64-waveform table. Without metadata, 256-waveform exports are detected by length; other layouts must be unambiguous.
+Cycle metadata is honoured: a 64 × 2048 table stays a 64-waveform table. Without metadata, 256-waveform exports are detected by length; other layouts must be unambiguous. Stereo is averaged to mono and the level is normalized in memory. The WAV sample rate does not change the pitch: 44.1 and 48 kHz are accepted.
 
-Stereo is averaged to mono and the table is normalized in memory.
-
-The WAV sample-rate field does not change oscillator pitch: 44.1 and 48 kHz files are accepted without audio resampling.
-
-Your sound settings remain. If import fails, the current table stays loaded.
-
-Presets and projects store **the WAV path**: keep it at that location. The original file is never modified.
-
-The WAV filename appears below the graph. The preset name at the top remains the starting sound’s name until you save a new preset.
+Presets and projects store **the WAV's path**: keep the file where it is. The original file is never modified.
 
 ## 3. MOTION — Draw the journey
 
-![MOTION on Force](images/motion-force.png)
+![MOTION on the Force](images/motion-force.png)
 
-Movement starts with each newly triggered voice. Its timing follows the Force tempo.
+The movement starts with each new voice. Its duration follows the Force tempo.
 
-The bottom button chooses how the path plays:
+The bottom row chooses the course:
 
-- **FIXED**: no path movement; the orbit can still act.
-- **ONE SHOT**: travel to the last point, then stay there.
-- **LOOP**: return to the start on each repeat.
-- **PING-PONG**: travel forwards, then backwards.
+- **FIXED**: no path; the orbit can still act.
+- **ONE SHOT**: one pass, then holds on the last point.
+- **LOOP**: back to the start on each cycle.
+- **PING-PONG**: there and back.
 
-**PATH RATE** sets the duration of one forward journey, from **1/16 to 4 BARS**. In PING-PONG, the return takes the same time.
+**PATH** — **RATE** sets the length of one pass, **1/16 to 4 BARS**. **DEPTH** scales the path around X / Y; at zero the path no longer moves the sound. **OFFSET** shifts its starting point. **POINTS** sets their number, **2 to 12**.
 
-**PATH DEPTH** controls the path displacement around XY. At zero, the path no longer moves the sound. **PATH OFFSET** shifts the starting position along the path.
+**ORBIT** — an ellipse is added to the path: **RATE** (period), **WIDTH / HEIGHT** (size; both at zero remove it), **PHASE** (start).
 
-An elliptical orbit is added to the path:
+**POINT** — tap a coloured number under the map to select a point, then set **POINT X / Y**. **ADD POINT / REMOVE** add or remove one.
 
-**ORBIT RATE** sets its period.
+The **PATH** map shows the numbered points (each keeps its colour), a ring on the selected point, the X / Y cross and the sound's orange dot with its trail. The strip at the bottom unrolls the path over time: **X** in orange, **Y** in blue.
 
-**ORBIT WIDTH / HEIGHT** set its width and height. Set both to zero to remove it.
+## 4. FILTER / ENV — Open, carve, sculpt
 
-**ORBIT PHASE** shifts its starting phase.
+![FILTER / ENV on the Force](images/filter-env-force.png)
 
-To build a path, open the numbered selector, choose a point and adjust **POINT X / Y**. **ADD POINT / REMOVE POINT** change the number of points; **PATH POINTS** sets it directly, from **2 to 12**.
+The sound goes through **HP → LP**: high-pass, then low-pass.
 
-Positions stay within the XY space. The view shows the coloured path points and a ring on the selected point; the orbit is not drawn, and the view does not track the eight voices in real time.
+**HP CUTOFF** removes lows; **LP CUTOFF** closes the highs. **HP RES / LP RES** emphasize the cutoff region. **DRIVE** pushes the filter input. **KEYTRACK** makes the cutoffs follow the note pitch. **HP ENV / LP ENV** apply the filter envelope; a negative value reverses it.
 
-## 4. ENVELOPES — Shape the note
+**BYPASS, MS MK1, MS MK2** choose the character. In BYPASS, filters and drive are skipped.
 
-![ENVELOPES on Force](images/envelopes-force.png)
+Two envelopes per voice, **ATTACK, DECAY, SUSTAIN, RELEASE**:
 
-Two independent envelopes per voice.
+- on the left, in orange, the **AMP ENVELOPE** shapes the volume;
+- on the right, in blue, the **FILTER ENVELOPE** moves the cutoffs according to HP ENV / LP ENV.
 
-**AMPLITUDE** shapes volume.
+The small graphs can be edited by touch too: drag one of the four handles. For a pluck: short attack, low sustain, short decay. For a pad: long attack and release.
 
-**FILTER ENVELOPE** moves the cutoffs, according to the amounts set in FILTER.
+**RESPONSE** shows the combined high-pass → low-pass response from 20 Hz to 20 kHz, at rest: it does not show envelopes or modulation.
 
-For each envelope:
+## 5. LFO — Add movement
 
-- **ATTACK**: time to reach the maximum.
-- **DECAY**: time to reach the sustain level.
-- **SUSTAIN**: level held while the note remains down.
-- **RELEASE**: fade after the note ends.
+![LFO on the Force](images/lfo-force.png)
 
-For a pluck: short attack, low sustain, short decay.
+Two LFOs, to be connected in MOD. **ON** switches one on. The menu picks the shape:
 
-For a pad: longer attack and release.
+- **SINE, TRIANGLE, RAMP UP, RAMP DOWN, SQUARE** for regular movement;
+- **SAMPLE & HOLD, RANDOM SMOOTH, RANDOM WALK, RANDOM LOOP** for chance, stepped or smooth;
+- **FREE CURVE** for your own curve, **BOUNCE** for bounces.
 
-The curves are control guides, not audio measurements of the envelopes.
+**SYNC** locks the speed to the tempo (otherwise Hz). **NOTE** restarts the LFO on each new note; off, it runs freely. Both LFOs are shared by all voices.
 
-## 5. FILTER — Open, carve, resonate
+**RATE, DEPTH, OFFSET, PHASE** set speed, amount, offset and start. Depending on the shape, extra controls join the same row: **WIDTH** (SQUARE), **STEP** (RANDOM WALK), **LENGTH / EVOLVE** (RANDOM LOOP), **GRAVITY / BOUNCE** (BOUNCE). In **FREE CURVE**, eight small knobs **1 to 8** draw the curve.
 
-![FILTER on Force](images/filter-force.png)
+The drawing shows **4 cycles** for regular shapes, **8** for random ones (a preview: the actual randomness differs).
 
-The sound passes through **HP → LP**: high-pass, then low-pass.
+**An LFO switched on without a MOD line does not change the sound.**
 
-**HP CUTOFF** removes low frequencies; **LP CUTOFF** closes down the highs. Each **RESONANCE** emphasizes the cutoff region.
+## 6. MOD — Connect ideas
 
-**DRIVE** pushes the filter input.
+![MOD on the Force](images/mod-force.png)
 
-**HP ENV AMOUNT / LP ENV AMOUNT** apply the filter envelope. Negative values reverse its action.
-
-**KEYTRACK** makes the cutoffs follow note pitch.
-
-The bottom button offers **BYPASS**, **MS STYLE MK1** and **MS STYLE MK2**. BYPASS skips the filter chain and its drive.
-
-The violet curve shows the combined high-pass → low-pass response and follows the controls as you turn them. This is a static response around silence: it does not show changes caused by envelopes, modulation or saturation.
-
-## 6. LFO — Add movement
-
-![LFO on Force](images/lfo-force.png)
-
-Two LFOs, ready to connect in MOD. **ON** turns gold when an LFO is active.
-
-Choose a shape:
-
-![LFO waveform selection](images/lfo-wave-panel-force.png)
-
-**SINE, TRIANGLE, RAMP UP, RAMP DOWN, SQUARE** for regular movement.
-
-**SAMPLE & HOLD, RANDOM SMOOTH, RANDOM WALK, RANDOM LOOP** for stepped or smoother random motion.
-
-**FREE CURVE** for a custom curve; **BOUNCE** for bouncing motion.
-
-**HZ / SYNC** selects a free-running speed or a tempo-synced division.
-
-**RATE** sets speed. **DEPTH** scales the LFO signal; **OFFSET** shifts it; **PHASE** shifts its starting phase.
-
-**FREE** lets the LFO keep running. In SYNC/FREE, it follows the transport position.
-
-**NOTE** restarts its phase on each newly triggered note; overlapping LEGATO notes do not retrigger it. The LFOs are shared by the voices.
-
-The preview shows **4 cycles** for regular shapes and **8 cycles** for random shapes. A gold (LFO 1) or violet (LFO 2) dot moves along the curve, following the LFO as it plays; it is hidden while the LFO is OFF. For random shapes the curve is a preview, so the dot may leave it. The same dot appears on the SHAPE subpages.
-
-The **LFO 1 SHAPE / LFO 2 SHAPE** subpages, available through LFO navigation, provide shape-specific settings and the eight FREE CURVE points: square width, RANDOM WALK step size, RANDOM LOOP length/evolution, and BOUNCE gravity/restitution.
-
-**An enabled LFO without a MOD routing does not change the sound.**
-
-## 7. MOD — Connect your ideas
-
-![MOD on Force](images/mod-force.png)
-
-Eight rows: **SOURCE → DESTINATION → AMOUNT**.
-
-Choose a source and destination, then move the slider. A negative amount reverses the action. **AMOUNT 0**, **SOURCE OFF** or **DESTINATION NONE** neutralizes the row.
+Eight lines: **SOURCE → DESTINATION → amount**. A negative amount reverses the action; **OFF**, **NONE** or an amount of 0 neutralize the line.
 
 Sources: **LFO 1/2, AMP ENV, FILTER ENV, VELOCITY, NOTE, MOD WHEEL, PRESSURE**.
 
 Destinations: **POSITION X/Y, PATH RATE, ORBIT RATE/WIDTH/HEIGHT, PITCH, HP/LP CUTOFF, HP/LP RESONANCE, AMPLITUDE, PAN**.
 
-Try:
+Try **LFO 1 → POSITION Y → 6** for subtle movement, **VELOCITY → LP CUTOFF → 10** to open the sound as you play harder, **MOD WHEEL → POSITION X → 12** to explore the timbre with the wheel.
 
-**LFO 1 → POSITION Y → 6** for subtle movement.
+Lines aimed at the same destination add up.
 
-**VELOCITY → LP CUTOFF → 10** to open the sound as you play harder.
+## 7. ARP / PLAY — Arpeggiate and play
 
-**MOD WHEEL → POSITION X → 12** to explore the timbre with the modulation wheel.
+![ARP / PLAY on the Force](images/arp-play-force.png)
 
-Rows targeting the same destination add together. AMOUNT is a modulation depth, not a direct value in Hz or semitones.
+### ARP
 
-## 8. ARP — Arpeggiate
+The arpeggiator plays held notes as a tempo-locked pattern. Each arpeggiated note is a full πMorpH note.
 
-The **ARP** page plays held notes as a tempo-locked pattern. Each arpeggiated note is a normal πMorpH note, with its envelopes, path and modulation.
+- **MODE**: OFF or one of 20 modes (UP, DOWN, UP/DOWN, THUMB, PINKY, CONVERGE, DIVERGE, PLAYED, CHORD, RANDOM…).
+- **RATE**: from one bar to 1/64, triplets and dotted included. When the transport runs, the pattern starts on the grid.
+- **REPEATS**: INF or 1 to 16 cycles. **RETRIG**: OFF, every NOTE, or every 1/4, 1/2, BAR, 2 or 4 BARS.
+- **OCTAVES** (1 to 4), **GATE**, **CHANCE**, **OFFSET** (start step, −8 to +8).
 
-- **ARP**: OFF or one of 20 modes (UP, DOWN, UP/DOWN, DOWN/UP, UP+DOWN, DOWN+UP, THUMB, PINKY, CONVERGE, DIVERGE, PLAYED, CHORD, RANDOM…). Amber once it leaves OFF.
-- **RATE**: from a bar to 1/64, triplets and dotted values included, following the Force tempo. While the transport plays, the pattern starts on the RATE grid.
-- **REPEATS**: INF or 1–16 cycles. **RETRIG**: OFF, on each NOTE, or every 1/4, 1/2, BAR, 2 or 4 BARS.
-- **LATCH** keeps the pattern after release (the sustain pedal does too); a new chord replaces the old one.
-- Q-Links 1–4: **OCTAVES** (1–4), **GATE**, **CHANCE**, **OFFSET** (start step, −8 to +8).
+![Choosing the arp mode](images/arp-mode-force.png)
 
-Projects and presets from 0.1.x load with ARP OFF and sound as before.
+### PLAY
 
-## 9. FX — Delay and reverb
+- **POLY / MONO / LEGATO**: chords; one voice with retriggered envelopes; one voice where tied notes keep envelopes and movement.
+- **VOICES**: 1 to 8 voices (8 by default). Beyond that, the oldest note gives way. Lowering VOICES saves CPU only when many notes sound together (chords, arpeggios with a long release).
+- **GLIDE**: pitch glide between notes, mostly in MONO or LEGATO. **BEND RANGE**: pitch-bend range.
+- **LATCH** keeps notes after release, with or without the arpeggiator: perfect for drones. Notes pressed together are kept together; once everything is released, the next note or chord replaces the previous one. Turning LATCH off releases the held notes. The sustain pedal also holds the arpeggio.
+- **PANIC** stops all notes.
 
-![FX on Force](images/fx-force.png)
+## 8. Keep your discoveries
 
-Two effects in series on πMorpH's output: **DELAY**, then **REVERB** (the reverb also receives the echoes). **LEVEL 0 switches an effect off**; both are off by default, so older projects sound unchanged.
+The **PRESET** menu holds **100 sounds + INIT**, built on the 100 included tables; Velvet Field comes first. The presets are starting points: dive in, they are meant to be reshaped.
 
-**DELAY** — a tape delay from *Dub Station*:
+Use the Force's native saving to keep a preset or your project: the selected table and settings are stored together.
 
-- **SYNC / FREE**: in SYNC, **TIME** chooses a division (1/16, 1/8, 1/8., 1/4, 1/4., 1/2, 1 bar) on the Force tempo; in FREE, 10 ms to 2 s. Turning TIME during an echo glides like tape.
-- **FEEDBACK** up to 120 %: past 100 % the echoes self-oscillate, held at a safe level.
-- **FILTER** in the feedback loop: low-pass to the left, high-pass to the right, OFF at the centre.
-- **LEVEL**: the echoes' level. The dry sound is never coloured.
+**Since 0.2.0**: the DELAY / REVERB page has been removed to keep πMorpH light. 0.2.0 projects and presets reopen with the same synth sound, without those effects; use the Force's own effects instead. Recorded parameter automation must be redone: the parameter numbering has changed.
 
-**REVERB** — *Tidal Verb*:
-
-- **TYPE**: ROOM, HALL, SPRING, PLATE, MODULATED, REVERSE, HALO, HALO+ (octave shimmer), ABYSS (slow drifting pitch), CASCADE (stacked octaves).
-- **DECAY** (tail length), **LIVELINESS** (dark to bright), **WARMTH** (low-end body), **LEVEL** (wet/dry).
-
-Q-Links 1–4: TIME, FEEDBACK, FILTER, LEVEL of the delay; 5–8: DECAY, LIVELINESS, WARMTH, LEVEL of the reverb.
-
-## 10. Keep your discoveries
-
-The **PRESET** menu contains **100 shaped sounds + INIT**, built from the 100 supplied tables. Velvet Field is preset 1, using the settings saved on the Force. Each sound has its own settings.
-
-Use the Force’s native save functions to keep a preset or your project. The selected table and musical settings are stored together.
-
-State storage and restoration are tested on PC. A full save/reopen cycle for this new bank through the native menu still needs confirmation on the Force.
-
-**For a fresh start: load INIT, play a note and explore X / Y.**
+**To start simply: load INIT, play a note and explore X / Y.**

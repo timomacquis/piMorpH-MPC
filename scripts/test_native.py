@@ -20,7 +20,11 @@ run(['g++','-std=c++17',*flags,'-Isrc','tests/arp_test.cpp','-o','build/arp-test
 run(['./build/arp-test'],'ARP-TEST.txt')
 run(['g++','-std=c++17','-pthread',*flags,'tests/arp_engine_test.cpp',*sources,'-o','build/arp-engine-test'])
 run(['./build/arp-engine-test'],'ARP-ENGINE-TEST.txt')
+# 0.3.0 : LATCH sans arpégiateur.
+run(['g++','-std=c++17','-pthread',*flags,'tests/latch_test.cpp',*sources,'-o','build/latch-test'])
+run(['./build/latch-test'],'LATCH-TEST.txt')
 # 0.2.0 (candidat 6) : DELAY Dub Station + REVERB Tidal Verb.
-run(['g++','-std=c++17','-pthread',*flags,'tests/fx_engine_test.cpp',*sources,'-o','build/fx-engine-test'])
-run(['./build/fx-engine-test'],'FX-ENGINE-TEST.txt')
 # 0.2.0 (candidat 2) : effets REVERB + DELAY repris de πToniC.
+# 0.3.0 : affichages de la façade (codes des bandes, vue 3D, temps de calcul).
+run(['g++','-std=c++17',*flags,'tests/facade_test.cpp','third_party/PolyWerk/dsp/wavetable.cpp','-o','build/facade-test'])
+run(['./build/facade-test'],'FACADE-TEST.txt')

@@ -1,3 +1,13 @@
+# Validation — πMorpH 0.3.0
+
+The release build was installed on Force Gen1 and played by the author for about 45 minutes: no clicks when turning X / Y while notes play, usable CPU, pages and presets quick enough, LATCH drones. An earlier 0.3.0 candidate showed a black screen until non-integer envelope line widths were removed from TUI.json; the cause is documented in the design charter.
+
+PC checks (x86_64, ASan/UBSan) pass: native engine and actual wrapper, notification budget during an X / Y drag, 3D view delivered once per table, display codes within their bounds, envelope handles, comet, LFO/filter/MOTION curves outside saved state, old states containing removed FX keys, arpeggiator (20 modes), LATCH with and without arpeggiator, 101 factory programs and import. An A/B render of 12 factory sounds (3,000 blocks with notes) is byte-identical to 0.2.0.
+
+This records author-reported device use, not exhaustive device qualification or Gen2 compatibility.
+
+---
+
 # Validation — πMorpH 0.1.3
 
 The 0.1.2-perf-candidate.4 build (display and wrapper changes only) was installed on Force Gen1 and judged by the author to deserve release. The 0.1.3 release is rebuilt from the same sources with only the version number changed; a short device check of the release package is recommended before publication.
